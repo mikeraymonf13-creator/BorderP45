@@ -1,0 +1,38 @@
+openapi: 3.0.3
+info:
+  title: BorderP45 API
+  description: Backend endpoints for the BorderP45 TON wallet integration.
+  version: 1.0.0
+servers:
+  - url: https://borderp45.com
+paths:
+  /ton-connect:
+    post:
+      summary: Start a TON Connect session
+      description: Validates the CAPTCHA token, then proceeds with TON Connect session handling.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - pass_token
+              properties:
+                pass_token:
+                  type: string
+                  description: CAPTCHA token obtained by the client widget.
+      responses:
+        '200':
+          description: Session accepted; TON Connect handling proceeds.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+        '403':
+          description: CAPTCHA validation failed.
+        '429':
+          description: Rate limit exceeded.
