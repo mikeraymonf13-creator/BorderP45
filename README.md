@@ -1,22 +1,22 @@
 # BorderP45
-BorderP45 TypeScript backend with CaptchaLa validation and TON Connect integration// routes/ton-connect.ts
-import express from 'express';
-import 87076c0520451871e68897a9686d046e0c0e06c293855eed49c85ba2298be747{ validateCaptchaToken } from # '../captcha-validation';
 
-const router = express.Router();
+BorderP45 is a TypeScript backend service for the BorderP45 TON wallet, with CAPTCHA-protected endpoints and TON Connect integration.
 
-router.post('/ton-connect', async (req, res) => {b5ee9c7201010101002b00005180000000bfffff88dbee45749b21874235df6913b4f94ed9d49ab840e6421355efe842710543e8f420
-  const { pass_token } = req.body;
+## Layout
 
-  // Validate CAPTCHA
-  const captchaResult = await validateCaptchaToken(pass_token);
-  if (!captchaResult.success) {
-    return res.status(403).json({ error: 'CAPTCHA validation failed' });
-  }
+- `routes/ton-connect.ts` - the `POST /ton-connect` route. It validates the CAPTCHA token from the request body before proceeding to TON Connect session handling.
+- `captcha-validation.ts` - `validateCaptchaToken(token)` returning `{ success: boolean }`. Replace the placeholder checks with your CAPTCHA provider's verification endpoint, keeping the secret in an environment variable.
+- `openapi.yaml` - the OpenAPI 3.0 specification for this API. The EthicalCheck workflow scans this spec.
+- `.github/workflows/ci.yml` - CI type-checks the project on every push and pull request, so corrupted source fails the build instead of hiding in docs.
+- `.github/workflows/ethicalcheck.yml` - security scan of this repo's own OpenAPI spec.
 
-  // Proceed to TON Connect logic
-  // ...
-  res.json({ message: 'Proceeding to TON Connect' });
-});
+## Security scanning
 
-export default router;
+The EthicalCheck workflow runs manually onle (Actions tab, Run workflow). It scans `openapi.yaml` from this repository, never a third-party demo API, and the report goes to the address stored in the `ETHICALCHECK_EMAIL` repository secret. Add that secret under Settings > Secrets and variables > Actions with a maintainer-controlled mailbox before the first run; without it the run fails loudly instead of emailing a vendor.
+
+## Local development
+
+```
+npm install
+npm run build
+```
