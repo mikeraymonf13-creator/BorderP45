@@ -1,0 +1,17 @@
+{
+  "name": "borderp45",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BorderP45 TypeScript backend with CAPTCHA validation and TON Connect integration",
+  "scripts": {
+    "build": "tsc --noEmit"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.14.0",
+    "typescript": "^5.5.4"
+  }
+}
